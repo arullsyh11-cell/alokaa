@@ -117,7 +117,7 @@ export function LiquidDropdown<T extends string>({
           {label}
         </label>
       )}
-      <motion.button
+      <button
         ref={triggerRef}
         id={triggerId}
         type="button"
@@ -128,15 +128,12 @@ export function LiquidDropdown<T extends string>({
         aria-label={ariaLabel || label || placeholder}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleTriggerKeyDown}
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ type: 'spring', stiffness: 460, damping: 28 }}
-        className={`liquid-sheen w-full flex items-center justify-between gap-2 text-left transition-colors ${
+        className={`liquid-press liquid-sheen w-full flex items-center justify-between gap-2 text-left transition-colors ${
           compact ? 'min-h-[44px] px-3.5 py-2 rounded-xl text-[13px]' : 'min-h-[48px] px-4 py-2.5 rounded-2xl text-[14px]'
         } ${
           isDark
-            ? 'liquid-glass-dark text-white hover:bg-white/18'
-            : 'bg-white/95 text-[#0B0C0F] border border-[#DEDFE4] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(11,12,15,0.04)] hover:border-[#BFC2CA]'
+            ? 'liquid-glass-dark text-white'
+            : 'bg-white text-[#1A1D24] border border-[#DEDFE4] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_10px_rgba(11,12,15,0.04)] hover:border-[#BFC2CA]'
         }`}
       >
         <span className="flex items-center gap-2.5 min-w-0">
@@ -147,14 +144,14 @@ export function LiquidDropdown<T extends string>({
             {selectedOption ? selectedOption.label : placeholder}
           </span>
         </span>
-        <motion.span
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-          className={`shrink-0 ${isDark ? 'text-neutral-300' : 'text-[#525660]'}`}
+        <span
+          className={`shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''} ${
+            isDark ? 'text-neutral-300' : 'text-[#525660]'
+          }`}
         >
           <ChevronDownIcon size={17} />
-        </motion.span>
-      </motion.button>
+        </span>
+      </button>
 
       <AnimatePresence>
         {open && (
@@ -168,8 +165,8 @@ export function LiquidDropdown<T extends string>({
             transition={{ type: 'spring', stiffness: 440, damping: 28 }}
             className={`absolute left-0 right-0 z-50 mt-2 p-1.5 rounded-2xl max-h-64 overflow-y-auto ${
               isDark
-                ? 'bg-[#14161B]/95 backdrop-blur-2xl border border-white/22 shadow-[0_18px_42px_rgba(0,0,0,0.58)] text-white'
-                : 'liquid-glass-light text-[#0B0C0F]'
+                ? 'bg-[#1D2028] border border-white/20 shadow-[0_18px_36px_rgba(0,0,0,0.5)] text-white'
+                : 'liquid-glass-light text-[#1A1D24]'
             }`}
           >
             {options.map((opt, index) => {
@@ -177,18 +174,17 @@ export function LiquidDropdown<T extends string>({
               const isFocused = index === activeIndex;
               return (
                 <li key={opt.value} role="presentation">
-                  <motion.button
+                  <button
                     type="button"
                     role="option"
                     aria-selected={isSelected}
-                    whileTap={{ scale: 0.975 }}
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => {
                       onChange(opt.value);
                       setOpen(false);
                       triggerRef.current?.focus();
                     }}
-                    className={`w-full min-h-[44px] flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-left transition-colors border ${
+                    className={`liquid-press w-full min-h-[44px] flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-left transition-colors border ${
                       isDark
                         ? isSelected
                           ? 'bg-white/18 text-white border-white/15'
@@ -234,7 +230,7 @@ export function LiquidDropdown<T extends string>({
                         <CheckIcon size={13} />
                       </span>
                     )}
-                  </motion.button>
+                  </button>
                 </li>
               );
             })}

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { LiquidModal } from './LiquidModal';
 import { LiquidButton } from './LiquidButton';
 import { DropdownOption, LiquidDropdown } from './LiquidDropdown';
@@ -179,20 +178,19 @@ export const IncomeModal: React.FC<IncomeModalProps> = ({
             {(['split', 'single'] as const).map((m) => {
               const active = mode === m;
               return (
-                <motion.button
+                <button
                   key={m}
                   type="button"
-                  whileTap={{ scale: 0.96 }}
                   onClick={() => {
                     setMode(m);
                     setError(null);
                   }}
-                  className={`min-h-[44px] rounded-xl text-[13px] font-semibold transition-colors ${
+                  className={`liquid-press min-h-[44px] rounded-xl text-[13px] font-semibold ${
                     active ? 'bg-[#282B34] text-white shadow-sm' : 'text-[#4B4F5A] hover:text-[#1C1F26]'
                   }`}
                 >
                   {m === 'split' ? 'Bagi ke 3 Pos' : 'Masuk 1 Pos'}
-                </motion.button>
+                </button>
               );
             })}
           </div>
@@ -565,16 +563,15 @@ export const TransferModal: React.FC<TransferModalProps> = ({
 
           <div className="grid grid-cols-4 gap-2 mt-2.5">
             {[25, 50, 75, 100].map((pct) => (
-              <motion.button
+              <button
                 key={pct}
                 type="button"
                 disabled={available <= 0}
-                whileTap={available > 0 ? { scale: 0.94 } : undefined}
                 onClick={() => handleQuickPct(pct)}
-                className="min-h-[40px] rounded-xl bg-[#EFEFF2] text-[#17191E] text-[12px] font-bold hover:bg-[#E4E5EA] disabled:opacity-40"
+                className="liquid-press min-h-[40px] rounded-xl bg-[#EFEFF2] text-[#17191E] text-[12px] font-bold hover:bg-[#E4E5EA] disabled:opacity-40"
               >
                 {pct === 100 ? 'Semua' : `${pct}%`}
-              </motion.button>
+              </button>
             ))}
           </div>
         </div>
@@ -742,13 +739,11 @@ export const AddRewardModal: React.FC<AddRewardModalProps> = ({
               </div>
             </div>
           ) : (
-            <motion.button
+            <button
               type="button"
               disabled={photoBusy}
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
               onClick={() => photoInputRef.current?.click()}
-              className="w-full min-h-[88px] rounded-2xl border border-dashed border-[#C7C9D1] bg-[#F7F7F9] hover:bg-[#EFEFF3] flex flex-col items-center justify-center gap-1.5 px-4 py-3 text-center transition-colors"
+              className="liquid-press w-full min-h-[88px] rounded-2xl border border-dashed border-[#C7C9D1] bg-[#F7F7F9] hover:bg-[#EFEFF3] flex flex-col items-center justify-center gap-1.5 px-4 py-3 text-center"
             >
               <span className="h-9 w-9 rounded-full bg-white border border-[#E2E3E8] text-[#17191E] flex items-center justify-center">
                 <CameraPhotoIcon size={18} />
@@ -759,7 +754,7 @@ export const AddRewardModal: React.FC<AddRewardModalProps> = ({
               <span className="text-[11px] text-[#5A5E68]">
                 Tampil di kartu reward supaya makin semangat menabung
               </span>
-            </motion.button>
+            </button>
           )}
         </div>
 

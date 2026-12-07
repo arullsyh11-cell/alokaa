@@ -54,16 +54,16 @@ export const LiquidModal: React.FC<LiquidModalProps> = ({
         >
           <div
             onClick={onClose}
-            className="fixed inset-0 bg-[#07080A]/60 backdrop-blur-md"
+            className="fixed inset-0 bg-[#08090C]/55"
             aria-hidden="true"
           />
 
           <motion.div
-            initial={{ opacity: 0, y: 36, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.97, transition: { duration: 0.14 } }}
-            transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-            className="relative z-10 w-full max-w-[460px] max-h-[88dvh] flex flex-col rounded-t-[30px] sm:rounded-[30px] liquid-glass-light bg-white/95 overflow-hidden"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20, transition: { duration: 0.14 } }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-[460px] max-h-[88dvh] flex flex-col rounded-t-[30px] sm:rounded-[30px] bg-white border border-white/90 shadow-[0_24px_60px_rgba(8,9,11,0.28)] overflow-hidden"
           >
             <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-[#E7E8EC]">
               <div>

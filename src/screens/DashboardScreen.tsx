@@ -1,6 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   PanInfo,
   useMotionValue,
@@ -340,13 +339,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
     },
     {
       id: 'tabungan' as PocketId,
-      label: 'Tabungan Cash',
+      label: 'Tabungan',
       amount: state.balances.tabungan,
       Icon: CashVaultIcon,
     },
     {
       id: 'reward' as PocketId,
-      label: 'Dana Reward',
+      label: 'Reward',
       amount: metrics.totalRewardPool,
       Icon: GiftRewardIcon,
     },
@@ -362,14 +361,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         {/* Top bar */}
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <motion.button
+            <button
               type="button"
               onClick={onGoProfile}
               aria-label="Buka profil dan pengaturan"
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.93 }}
-              transition={{ type: 'spring', stiffness: 460, damping: 24 }}
-              className="h-11 w-11 rounded-full liquid-glass-dark overflow-hidden flex items-center justify-center shrink-0"
+              className="liquid-press h-11 w-11 rounded-full liquid-glass-dark overflow-hidden flex items-center justify-center shrink-0"
             >
               {state.profile.avatarDataUrl ? (
                 <img
@@ -385,7 +381,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   {getInitials(state.profile.name)}
                 </span>
               )}
-            </motion.button>
+            </button>
             <div className="flex items-center gap-2">
               <AlokaaLogo size={24} />
               <span className="text-[15px] font-bold tracking-tight text-white">Alokaa</span>
@@ -428,29 +424,26 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
           {/* Clickable status capsule opens Ringkasan Bulan Ini */}
           <div className="mt-3 flex items-center justify-center gap-2">
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => setSummaryOpen(true)}
               aria-label="Lihat ringkasan arus kas bulan ini"
-              className="min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/16 border border-white/15 text-[12px] font-medium text-neutral-200 transition-colors"
+              className="liquid-press min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/16 border border-white/15 text-[12px] font-medium text-neutral-200"
             >
               {state.transactions.length > 0 ? (
                 <span>Masuk bulan ini {formatRupiah(metrics.monthlyIncome, 'compact')}</span>
               ) : (
                 <span>Belum ada transaksi tercatat</span>
               )}
-            </motion.button>
+            </button>
             {focusScope !== 'total' && (
-              <motion.button
+              <button
                 type="button"
-                whileTap={{ scale: 0.94 }}
                 onClick={() => setFocusScope('total')}
-                className="min-h-[34px] px-3 rounded-full bg-white text-[#1C1F26] text-[12px] font-semibold hover:bg-neutral-200"
+                className="liquid-press min-h-[34px] px-3 rounded-full bg-white text-[#1C1F26] text-[12px] font-semibold hover:bg-neutral-200"
               >
                 Lihat Total
-              </motion.button>
+              </button>
             )}
           </div>
         </div>
@@ -462,26 +455,19 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             const nextPocket = CARD_ORDER[nextIdx];
             const nextBalance =
               nextPocket === 'reward' ? metrics.totalRewardPool : state.balances[nextPocket];
-            const thirdIdx = (activeCardIdx + 2) % CARD_ORDER.length;
 
             return (
               <>
-                {/* Full-height Back Layer 2 (3rd card in deck) */}
+                {/* Full-height Back Layer 2 (3rd card in deck, solid frosted graphite without GPU blur) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[126px] rounded-[24px] bg-[#1F222A]/80 border border-white/14 backdrop-blur-md scale-[0.9] origin-top shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
-                >
-                  <div className="px-5 pt-3.5 flex items-center justify-between opacity-45">
-                    <span className="text-[11px] font-semibold text-neutral-300">
-                      {POCKET_META[CARD_ORDER[thirdIdx]].label}
-                    </span>
-                  </div>
-                </div>
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[126px] rounded-[24px] bg-[#1C1F27] border border-white/14 scale-[0.9] origin-top shadow-[0_8px_18px_rgba(0,0,0,0.24)]"
+                />
 
-                {/* Full-height Back Layer 1 (real next card revealed smoothly during swipe) */}
+                {/* Full-height Back Layer 1 (real next card revealed smoothly during swipe, solid gradient) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-[14px] z-20 h-[126px] rounded-[24px] bg-gradient-to-br from-[#2B2F39]/90 to-[#1C1F26]/92 border border-white/20 backdrop-blur-lg scale-[0.95] origin-top shadow-[0_14px_30px_rgba(0,0,0,0.34)] px-5 py-4 flex flex-col justify-between"
+                  className="pointer-events-none absolute inset-x-0 top-[14px] z-20 h-[126px] rounded-[24px] bg-gradient-to-br from-[#2C303B] to-[#1D2028] border border-white/20 scale-[0.95] origin-top shadow-[0_12px_24px_rgba(0,0,0,0.3)] px-5 py-4 flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between opacity-75">
                     <span className="text-[12px] font-semibold text-neutral-200">
@@ -602,12 +588,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           {pocketCards.map(({ id, label, amount, Icon }, idx) => {
             const isSelected = focusScope === id;
             return (
-              <motion.button
+              <button
                 key={id}
                 type="button"
-                whileHover={{ y: -1.5 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: 'spring', stiffness: 460, damping: 28 }}
                 onClick={() => {
                   if (id === 'reward' && isSelected) {
                     onGoReward();
@@ -616,13 +599,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   setActiveCardIdx(idx);
                   setFocusScope(isSelected ? 'total' : id);
                 }}
-                className={`min-h-[68px] p-3 rounded-2xl text-left transition-colors border ${
+                className={`liquid-press min-h-[68px] p-3 rounded-2xl text-left border ${
                   isSelected
                     ? 'bg-[#252831] text-white border-[#252831] shadow-[0_8px_18px_rgba(24,26,32,0.16)]'
                     : 'bg-white text-[#1C1F26] border-[#E6E7EC] hover:border-[#C7C9D1]'
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-1">
                   <span
                     className={`text-[11px] font-semibold truncate ${
                       isSelected ? 'text-neutral-300' : 'text-[#5A5E68]'
@@ -630,12 +613,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   >
                     {label}
                   </span>
-                  <Icon size={15} className={isSelected ? 'text-neutral-300' : 'text-[#565A64]'} />
+                  <Icon size={15} className={`shrink-0 ${isSelected ? 'text-neutral-300' : 'text-[#565A64]'}`} />
                 </div>
                 <p className="mt-1.5 text-[13px] font-bold tabular-nums truncate">
                   {formatRupiah(amount, 'compact')}
                 </p>
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -690,64 +673,57 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           ) : (
             <div className="rounded-[24px] bg-white border border-[#E6E7EC] divide-y divide-[#F0F1F4] overflow-hidden">
-              <AnimatePresence initial={false}>
-                {visibleTransactions.map((tx) => {
-                  const isIncome = tx.type === 'pemasukan';
-                  const isExpense = tx.type === 'pengeluaran';
-                  const signPrefix = isIncome ? '+' : isExpense ? '-' : '';
-                  const amountColor = isIncome
-                    ? 'text-[#181A20]'
-                    : isExpense
-                    ? 'text-[#4E525C]'
-                    : 'text-[#2E313B]';
+              {visibleTransactions.map((tx) => {
+                const isIncome = tx.type === 'pemasukan';
+                const isExpense = tx.type === 'pengeluaran';
+                const signPrefix = isIncome ? '+' : isExpense ? '-' : '';
+                const amountColor = isIncome
+                  ? 'text-[#181A20]'
+                  : isExpense
+                  ? 'text-[#4E525C]'
+                  : 'text-[#2E313B]';
 
-                  const subInfo = tx.splitBreakdown
-                    ? 'Dibagi ke 3 pos'
-                    : tx.type === 'alokasi' && tx.fromPocket && tx.toPocket
-                    ? `${POCKET_META[tx.fromPocket].shortLabel} ke ${POCKET_META[tx.toPocket].shortLabel}`
-                    : tx.pocket
-                    ? POCKET_META[tx.pocket].shortLabel
-                    : tx.category;
+                const subInfo = tx.splitBreakdown
+                  ? 'Dibagi ke 3 pos'
+                  : tx.type === 'alokasi' && tx.fromPocket && tx.toPocket
+                  ? `${POCKET_META[tx.fromPocket].shortLabel} ke ${POCKET_META[tx.toPocket].shortLabel}`
+                  : tx.pocket
+                  ? POCKET_META[tx.pocket].shortLabel
+                  : tx.category;
 
-                  return (
-                    <motion.button
-                      key={tx.id}
-                      type="button"
-                      layout
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, height: 0 }}
-                      whileTap={{ scale: 0.985 }}
-                      onClick={() => setSelectedTx(tx)}
-                      className="w-full min-h-[68px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#F7F7F9] transition-colors"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`h-11 w-11 rounded-full flex items-center justify-center shrink-0 ${
-                            isIncome
-                              ? 'bg-[#252831] text-white'
-                              : isExpense
-                              ? 'bg-[#F0F1F4] text-[#32353E]'
-                              : 'bg-[#E6E7EC] text-[#252831]'
-                          }`}
-                        >
-                          <TransactionCategoryIcon category={tx.category} type={tx.type} size={19} />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-[14px] font-bold text-[#181A20] truncate">{tx.title}</p>
-                          <p className="text-[12px] text-[#5E626C] truncate mt-0.5">
-                            {formatRelativeDate(tx.date)} · {subInfo}
-                          </p>
-                        </div>
-                      </div>
-                      <span className={`text-[14px] font-bold tabular-nums shrink-0 ${amountColor}`}>
-                        {signPrefix}
-                        {formatRupiah(tx.amount, state.settings.numberFormat)}
+                return (
+                  <button
+                    key={tx.id}
+                    type="button"
+                    onClick={() => setSelectedTx(tx)}
+                    className="liquid-press w-full min-h-[68px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#F7F7F9]"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`h-11 w-11 rounded-full flex items-center justify-center shrink-0 ${
+                          isIncome
+                            ? 'bg-[#252831] text-white'
+                            : isExpense
+                            ? 'bg-[#F0F1F4] text-[#32353E]'
+                            : 'bg-[#E6E7EC] text-[#252831]'
+                        }`}
+                      >
+                        <TransactionCategoryIcon category={tx.category} type={tx.type} size={19} />
                       </span>
-                    </motion.button>
-                  );
-                })}
-              </AnimatePresence>
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-bold text-[#181A20] truncate">{tx.title}</p>
+                        <p className="text-[12px] text-[#5E626C] truncate mt-0.5">
+                          {formatRelativeDate(tx.date)} · {subInfo}
+                        </p>
+                      </div>
+                    </div>
+                    <span className={`text-[14px] font-bold tabular-nums shrink-0 ${amountColor}`}>
+                      {signPrefix}
+                      {formatRupiah(tx.amount, state.settings.numberFormat)}
+                    </span>
+                  </button>
+                );
+              })}
 
               {filteredTransactions.length > 5 && (
                 <div className="p-2.5 text-center bg-[#FAFAFC]">

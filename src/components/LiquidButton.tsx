@@ -1,10 +1,9 @@
 import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
 
 type ButtonVariant = 'primary' | 'glass-dark' | 'glass-light' | 'solid-dark' | 'ghost' | 'danger';
 type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
-interface LiquidButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
+interface LiquidButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   children: React.ReactNode;
@@ -13,17 +12,17 @@ interface LiquidButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> 
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-b from-[#343844] to-[#23262F] text-white border border-white/16 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24),0_8px_20px_rgba(24,26,32,0.18)] hover:brightness-105',
+    'bg-gradient-to-b from-[#343844] to-[#23262F] text-white border border-white/16 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24),0_8px_18px_rgba(24,26,32,0.16)]',
   'glass-dark':
-    'liquid-glass-dark text-white hover:bg-white/18',
+    'liquid-glass-dark text-white',
   'glass-light':
-    'bg-[#EFEFF2] text-[#1C1F26] border border-[#E2E3E8] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_rgba(17,19,24,0.04)] hover:bg-[#E7E8EC]',
+    'bg-[#F1F2F5] text-[#1C1F26] border border-[#E2E3E8] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_10px_rgba(17,19,24,0.04)]',
   'solid-dark':
-    'bg-[#282B34] text-white border border-white/12 shadow-[0_8px_18px_rgba(24,26,32,0.16)] hover:bg-[#323642]',
+    'bg-[#282B34] text-white border border-white/12 shadow-[0_8px_16px_rgba(24,26,32,0.15)]',
   ghost:
     'bg-transparent text-[#4B4F5A] hover:bg-[#ECEEF2] hover:text-[#1C1F26]',
   danger:
-    'bg-[#FAF2F4] text-[#962336] border border-[#EED4DA] hover:bg-[#F5E4E8]',
+    'bg-[#FAF2F4] text-[#962336] border border-[#EED4DA]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -44,18 +43,15 @@ export const LiquidButton: React.FC<LiquidButtonProps> = ({
   ...rest
 }) => {
   return (
-    <motion.button
+    <button
       type={type}
       disabled={disabled}
-      whileHover={disabled ? undefined : { y: -1.5, scale: 1.018 }}
-      whileTap={disabled ? undefined : { scale: 0.955, y: 0.5 }}
-      transition={{ type: 'spring', stiffness: 460, damping: 26, mass: 0.7 }}
-      className={`liquid-sheen inline-flex items-center justify-center select-none transition-colors duration-150 disabled:opacity-45 disabled:pointer-events-none ${
+      className={`liquid-press liquid-sheen inline-flex items-center justify-center select-none disabled:opacity-45 disabled:pointer-events-none ${
         variantClasses[variant]
       } ${sizeClasses[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...rest}
     >
       {children}
-    </motion.button>
+    </button>
   );
 };

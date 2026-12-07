@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useFinanceStore } from './store/useFinanceStore';
 import { ActiveTab, PocketId } from './types/finance';
 import { DashboardScreen } from './screens/DashboardScreen';
-import { RewardScreen } from './screens/RewardScreen';
-import { SettingsScreen } from './screens/SettingsScreen';
 import { BottomNavbar } from './components/BottomNavbar';
 import {
   AddRewardModal,
@@ -14,6 +12,13 @@ import {
 } from './components/ActionModals';
 import { AlertCircleIcon, AlokaaLogo } from './components/Icons';
 import { LiquidButton } from './components/LiquidButton';
+
+const RewardScreen = lazy(() =>
+  import('./screens/RewardScreen').then((m) => ({ default: m.RewardScreen }))
+);
+const SettingsScreen = lazy(() =>
+  import('./screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen }))
+);
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -115,15 +120,18 @@ export const App: React.FC = () => {
                 <p className="mt-1 text-[12px] text-neutral-300">Menyiapkan saldo pos dan target reward</p>
               </div>
             ) : (
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeTab}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex-1 flex flex-col"
-                >
+              <Suspense
+                fallback={
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex-1 bg-[#F5F5F7] flex items-center justify-center p-8 text-[13px] font-medium text-[#525660]"
+                  >
+                    Membuka halaman...
+                  </div>
+                }
+              >
+                <div key={activeTab} className="flex-1 flex flex-col">
                   {activeTab === 'dashboard' && (
                     <DashboardScreen
                       state={state}
@@ -161,8 +169,8 @@ export const App: React.FC = () => {
                       onResetAllData={resetAllData}
                     />
                   )}
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              </Suspense>
             )}
           </main>
 

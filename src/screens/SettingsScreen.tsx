@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   AlertCircleIcon,
   AlokaaLogo,
@@ -224,14 +223,13 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               </LiquidButton>
 
               {state.profile.avatarDataUrl && (
-                <motion.button
+                <button
                   type="button"
-                  whileTap={{ scale: 0.94 }}
                   onClick={() => onUpdateProfile({ avatarDataUrl: null })}
-                  className="min-h-[38px] px-3 rounded-xl bg-white/10 text-neutral-200 hover:bg-white/18 text-[12px] font-semibold"
+                  className="liquid-press min-h-[38px] px-3 rounded-xl bg-white/10 text-neutral-200 hover:bg-white/18 text-[12px] font-semibold"
                 >
                   Hapus Foto
-                </motion.button>
+                </button>
               )}
             </div>
           </div>
@@ -322,15 +320,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div className="flex flex-wrap gap-2">
             {SPLIT_PRESETS.map((preset) => (
-              <motion.button
+              <button
                 key={preset.label}
                 type="button"
-                whileTap={{ scale: 0.94 }}
                 onClick={() => setSplitDraft(preset.split)}
-                className="min-h-[38px] px-3 rounded-xl bg-[#EFEFF2] text-[#17191E] text-[12px] font-bold hover:bg-[#E4E5EA]"
+                className="liquid-press min-h-[38px] px-3 rounded-xl bg-[#EFEFF2] text-[#17191E] text-[12px] font-bold hover:bg-[#E4E5EA]"
               >
                 {preset.label}
-              </motion.button>
+              </button>
             ))}
           </div>
 

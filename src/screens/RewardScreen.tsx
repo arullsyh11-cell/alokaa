@@ -1,5 +1,4 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   AlertCircleIcon,
   CameraPhotoIcon,
@@ -214,19 +213,18 @@ export const RewardScreen: React.FC<RewardScreenProps> = ({
                       {filteredRewards.map((rw) => {
                         const isFocused = rw.id === featuredReward.id;
                         return (
-                          <motion.button
+                          <button
                             key={rw.id}
                             type="button"
-                            whileTap={{ scale: 0.94 }}
                             onClick={() => setFocusedId(rw.id)}
-                            className={`min-h-[36px] px-3 rounded-full text-[12px] font-semibold shrink-0 border transition-colors ${
+                            className={`liquid-press min-h-[36px] px-3 rounded-full text-[12px] font-semibold shrink-0 border ${
                               isFocused
                                 ? 'bg-white text-[#0B0C0F] border-white'
                                 : 'bg-white/10 text-neutral-200 border-white/15 hover:bg-white/18'
                             }`}
                           >
                             {rw.name}
-                          </motion.button>
+                          </button>
                         );
                       })}
                     </div>
@@ -258,17 +256,16 @@ export const RewardScreen: React.FC<RewardScreenProps> = ({
                           aria-hidden="true"
                           className="absolute inset-0 bg-gradient-to-t from-[#090A0D]/85 via-[#090A0D]/20 to-transparent"
                         />
-                        <motion.button
+                        <button
                           type="button"
                           disabled={photoBusy}
-                          whileTap={{ scale: 0.94 }}
                           onClick={() => heroPhotoInputRef.current?.click()}
                           aria-label={`Ganti foto target ${featuredReward.name}`}
-                          className="absolute top-3 right-3 min-h-[36px] px-3 rounded-full bg-black/55 backdrop-blur-md border border-white/25 text-white text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-black/75"
+                          className="liquid-press absolute top-3 right-3 min-h-[36px] px-3 rounded-full bg-black/70 border border-white/25 text-white text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-black/85"
                         >
                           <CameraPhotoIcon size={14} />
                           <span>{photoBusy ? 'Memproses...' : 'Ganti Foto'}</span>
-                        </motion.button>
+                        </button>
                         <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
                           <div className="min-w-0">
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-300">
@@ -293,16 +290,15 @@ export const RewardScreen: React.FC<RewardScreenProps> = ({
                             <h2 className="text-[18px] font-bold text-white truncate">
                               {featuredReward.name}
                             </h2>
-                            <motion.button
+                            <button
                               type="button"
                               disabled={photoBusy}
-                              whileTap={{ scale: 0.95 }}
                               onClick={() => heroPhotoInputRef.current?.click()}
-                              className="mt-1 inline-flex items-center gap-1.5 text-[12px] font-semibold text-neutral-200 hover:text-white underline underline-offset-4"
+                              className="liquid-press mt-1 inline-flex items-center gap-1.5 text-[12px] font-semibold text-neutral-200 hover:text-white underline underline-offset-4"
                             >
                               <CameraPhotoIcon size={14} />
                               <span>{photoBusy ? 'Memproses foto...' : 'Tambah Foto Motivasi'}</span>
-                            </motion.button>
+                            </button>
                           </div>
                         </div>
                         <span className="px-3 py-1 rounded-full bg-white text-[#0B0C0F] text-[13px] font-bold tabular-nums shrink-0">
@@ -321,11 +317,9 @@ export const RewardScreen: React.FC<RewardScreenProps> = ({
                         aria-valuemax={100}
                         className="h-3.5 rounded-full bg-white/14 p-0.5 overflow-hidden border border-white/12"
                       >
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(100, progress)}%` }}
-                          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#D4D7DF] to-[#FFFFFF]"
+                        <div
+                          style={{ width: `${Math.min(100, progress)}%` }}
+                          className="h-full rounded-full bg-gradient-to-r from-[#D4D7DF] to-[#FFFFFF] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                         />
                       </div>
 
@@ -459,19 +453,16 @@ export const RewardScreen: React.FC<RewardScreenProps> = ({
                 const isFocused = featuredReward?.id === rw.id;
 
                 return (
-                  <motion.button
+                  <button
                     key={rw.id}
                     type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 28 }}
                     onClick={() => {
                       setFocusedId(rw.id);
                       setActionError(null);
                       setSelectedRewardId(rw.id);
                     }}
-                    className={`w-full rounded-[22px] bg-white border p-3.5 text-left transition-colors shadow-[0_4px_14px_rgba(11,12,15,0.03)] ${
-                      isFocused ? 'border-[#0B0C0F]' : 'border-[#E6E7EC] hover:border-[#C2C4CC]'
+                    className={`liquid-press w-full rounded-[22px] bg-white border p-3.5 text-left shadow-[0_4px_14px_rgba(11,12,15,0.03)] ${
+                      isFocused ? 'border-[#252831]' : 'border-[#E6E7EC] hover:border-[#C2C4CC]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -519,7 +510,7 @@ export const RewardScreen: React.FC<RewardScreenProps> = ({
                         </div>
                       </div>
                     </div>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>

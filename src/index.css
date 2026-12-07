@@ -19,12 +19,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
-    background: radial-gradient(circle at 50% 0%, #e4e5e9 0%, #ededf0 52%, #e1e2e6 100%);
+    background: #ebecef;
     overflow-x: hidden;
   }
 
@@ -60,88 +61,109 @@
 /* Elegant Obsidian & Silver-Smoke Hero Layer sitting above the white canvas */
 .hero-obsidian {
   background:
-    radial-gradient(120% 72% at 50% 94%, rgba(164, 170, 184, 0.32) 0%, rgba(58, 62, 72, 0.28) 44%, rgba(8, 9, 11, 0) 76%),
+    radial-gradient(120% 70% at 50% 94%, rgba(164, 170, 184, 0.28) 0%, rgba(58, 62, 72, 0.22) 44%, rgba(8, 9, 11, 0) 76%),
     linear-gradient(180deg, #07080a 0%, #101216 48%, #1a1d24 85%, #232730 100%);
   box-shadow:
     inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-    0 18px 38px rgba(8, 9, 11, 0.22);
+    0 14px 30px rgba(8, 9, 11, 0.18);
 }
 
-/* Apple Liquid Glass surface over obsidian hero */
+/* Dense Smoked Liquid Glass surface over obsidian hero (readable even without blur fallback, light GPU cost) */
 .liquid-glass-dark {
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(232, 234, 240, 0.09) 52%,
-    rgba(255, 255, 255, 0.04) 100%
+    150deg,
+    rgba(66, 71, 84, 0.78) 0%,
+    rgba(36, 39, 48, 0.86) 55%,
+    rgba(24, 27, 34, 0.92) 100%
   );
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 30px rgba(0, 0, 0, 0.36);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 22px rgba(0, 0, 0, 0.28);
 }
 
-/* Stacked Liquid Glass Wallet Card over obsidian hero */
+/* Dense Frosted Titanium Liquid Glass Wallet Card (zero text bleed-through on Android/iOS) */
 .liquid-card-layer {
-  background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(205, 210, 220, 0.12) 55%,
-    rgba(130, 136, 148, 0.16) 100%
-  );
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  background:
+    radial-gradient(130% 95% at 15% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(
+      155deg,
+      rgba(74, 79, 92, 0.94) 0%,
+      rgba(45, 49, 59, 0.96) 52%,
+      rgba(30, 33, 41, 0.98) 100%
+    );
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 18px 36px rgba(0, 0, 0, 0.38);
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 28px rgba(0, 0, 0, 0.36);
 }
 
-/* Apple Liquid Glass surface over alabaster light canvas (Navbar, Dropdowns, Modals) */
+/* Dense Apple Frosted Porcelain Liquid Glass over light canvas (Navbar, Dropdowns, Modals) */
 .liquid-glass-light {
   background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(246, 246, 248, 0.78) 100%
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(244, 245, 248, 0.93) 100%
   );
-  backdrop-filter: blur(26px) saturate(165%);
-  -webkit-backdrop-filter: blur(26px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(11, 12, 15, 0.06),
-    0 14px 36px rgba(11, 12, 15, 0.12),
-    0 2px 6px rgba(11, 12, 15, 0.06);
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 18, 24, 0.06),
+    0 12px 28px rgba(15, 18, 24, 0.13),
+    0 2px 6px rgba(15, 18, 24, 0.06);
 }
 
-/* Tactile specular sweep on user hover/press only (no endless loop) */
+/* Lightweight GPU-only spring press & hover animation for all interactive buttons */
+.liquid-press {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 180ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .liquid-press:not(:disabled):hover {
+    transform: translateY(-1.5px) scale(1.012);
+  }
+}
+
+.liquid-press:not(:disabled):active {
+  transform: translateY(0.5px) scale(0.96);
+}
+
+/* Tactile specular sweep on desktop hover only (skipped on touch to keep mobile 60fps) */
 .liquid-sheen {
   position: relative;
   overflow: hidden;
 }
 
-.liquid-sheen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.24) 48%,
-    transparent 76%
-  );
-  transform: translateX(-125%);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
+@media (hover: hover) {
+  .liquid-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 22%,
+      rgba(255, 255, 255, 0.22) 48%,
+      transparent 74%
+    );
+    transform: translateX(-125%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
 
-.liquid-sheen:hover::after,
-.liquid-sheen:focus-visible::after {
-  transform: translateX(125%);
+  .liquid-sheen:hover::after {
+    transform: translateX(125%);
+  }
 }
 
 /* Tabular numbers for crisp currency alignment */
@@ -167,7 +189,7 @@ input[type='range'].alokaa-range::-webkit-slider-thumb {
   height: 22px;
   border-radius: 999px;
   background: #ffffff;
-  border: 2.5px solid #2C303A;
+  border: 2.5px solid #2c303a;
   box-shadow: 0 3px 10px rgba(24, 26, 32, 0.18);
   transition: transform 0.16s ease;
 }
@@ -181,7 +203,7 @@ input[type='range'].alokaa-range::-moz-range-thumb {
   height: 22px;
   border-radius: 999px;
   background: #ffffff;
-  border: 2.5px solid #2C303A;
+  border: 2.5px solid #2c303a;
   box-shadow: 0 3px 10px rgba(24, 26, 32, 0.18);
 }
 
