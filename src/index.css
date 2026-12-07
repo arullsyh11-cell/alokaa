@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian-deep: #08090b;
+    --obsidian-mid: #14161b;
+    --obsidian-lift: #2e323b;
+    --surface-canvas: #f5f5f7;
+    --surface-card: #ffffff;
+    --ink-primary: #0b0c0f;
+    --ink-secondary: #525660;
+    --alert-crimson: #9e1c2e;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background-color: #e6e7eb;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 0%, #e4e5e9 0%, #ededf0 52%, #e1e2e6 100%);
+    overflow-x: hidden;
+  }
+
+  /* R-39: Pointer affordance across all enabled interactive controls */
+  button:not(:disabled),
+  a[href],
+  summary,
+  label[for],
+  [role='button']:not([aria-disabled='true']),
+  [role='option']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: High-visibility focus indicator for keyboard users */
+  :focus-visible {
+    outline: 2.5px solid #303440;
+    outline-offset: 2px;
+  }
+
+  .hero-obsidian :focus-visible {
+    outline: 2.5px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+/* Elegant Obsidian & Silver-Smoke Hero Layer sitting above the white canvas */
+.hero-obsidian {
+  background:
+    radial-gradient(120% 72% at 50% 94%, rgba(164, 170, 184, 0.32) 0%, rgba(58, 62, 72, 0.28) 44%, rgba(8, 9, 11, 0) 76%),
+    linear-gradient(180deg, #07080a 0%, #101216 48%, #1a1d24 85%, #232730 100%);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 38px rgba(8, 9, 11, 0.22);
+}
+
+/* Apple Liquid Glass surface over obsidian hero */
+.liquid-glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(232, 234, 240, 0.09) 52%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 30px rgba(0, 0, 0, 0.36);
+}
+
+/* Stacked Liquid Glass Wallet Card over obsidian hero */
+.liquid-card-layer {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(205, 210, 220, 0.12) 55%,
+    rgba(130, 136, 148, 0.16) 100%
+  );
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 36px rgba(0, 0, 0, 0.38);
+}
+
+/* Apple Liquid Glass surface over alabaster light canvas (Navbar, Dropdowns, Modals) */
+.liquid-glass-light {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(246, 246, 248, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(11, 12, 15, 0.06),
+    0 14px 36px rgba(11, 12, 15, 0.12),
+    0 2px 6px rgba(11, 12, 15, 0.06);
+}
+
+/* Tactile specular sweep on user hover/press only (no endless loop) */
+.liquid-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.liquid-sheen:hover::after,
+.liquid-sheen:focus-visible::after {
+  transform: translateX(125%);
+}
+
+/* Tabular numbers for crisp currency alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider for monochrome allocation percentages */
+input[type='range'].alokaa-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e3e4e8;
+  cursor: pointer;
+}
+
+input[type='range'].alokaa-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2.5px solid #2C303A;
+  box-shadow: 0 3px 10px rgba(24, 26, 32, 0.18);
+  transition: transform 0.16s ease;
+}
+
+input[type='range'].alokaa-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].alokaa-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2.5px solid #2C303A;
+  box-shadow: 0 3px 10px rgba(24, 26, 32, 0.18);
+}
+
+/* R-39: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .liquid-sheen::after {
+    display: none;
+  }
+}
